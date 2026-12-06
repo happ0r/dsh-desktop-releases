@@ -1,8 +1,8 @@
 {
-  "version": "0.1.1-beta.1",
+  "version": "0.1.2-beta.1",
   "channel": "beta",
   "minVersion": "",
-  "url": "https://github.com/happ0r/dsh-desktop-releases/releases/download/v0.1.1-beta.1/dsh-desktop-0.1.1-beta.1-amd64-installer.exe",
-  "sha256": "b0c2a2805eba3d31680fa6be8ff98897bf55aae11232c39dbc23e128d87f149a",
-  "notes": "Second beta: update E2E test"
+  "url": "https://github.com/happ0r/dsh-desktop-releases/releases/download/v0.1.2-beta.1/dsh-desktop-0.1.2-beta.1-amd64-installer.exe",
+  "sha256": "39b83aaa0f47f507b3e758713020295247eba68776307eaa1f34a5b0088bda4e",
+  "notes": "First-run profile provisioning: bundled desk profile and chrome plugin"
 }
