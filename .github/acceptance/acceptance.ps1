@@ -46,7 +46,8 @@ Invoke-WebRequest -Uri $url -OutFile $installer -UseBasicParsing
 $sha = (Get-FileHash -Algorithm SHA256 -Path $installer).Hash.ToLower()
 Log "sha256=$sha size=$((Get-Item $installer).Length)"
 try {
-  $manifest = Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/happ0r/dsh-desktop-releases/main/updates/beta.json'
+  $channel = if ($version -match '-') { 'beta' } else { 'stable' }
+  $manifest = Invoke-RestMethod -Uri "https://raw.githubusercontent.com/happ0r/dsh-desktop-releases/main/updates/$channel.json"
   Log "manifest: version=$($manifest.version) sha256=$($manifest.sha256)"
   if ($manifest.sha256 -and $manifest.sha256 -ne $sha) { Log 'SHA MISMATCH'; exit 1 }
 } catch { Log "manifest fetch failed: $($_.Exception.Message)" }
