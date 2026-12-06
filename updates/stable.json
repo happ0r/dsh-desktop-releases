@@ -1,8 +1,8 @@
 {
-  "version": "0.0.0",
+  "version": "0.1.2",
   "channel": "stable",
   "minVersion": "",
-  "url": "",
-  "sha256": "",
-  "notes": "no release published yet"
+  "url": "https://github.com/happ0r/dsh-desktop-releases/releases/download/v0.1.2/dsh-desktop-0.1.2-amd64-installer.exe",
+  "sha256": "fd451316571925bb8c65eace855c04e1a6dfdceb732361a770146bbe11a50a99",
+  "notes": "DSH Desktop 0.1.2 — first stable: bundled runtime, first-run profile, tray, update feed"
 }
