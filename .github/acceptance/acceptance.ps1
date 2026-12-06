@@ -55,15 +55,16 @@ Log 'MOTW set'
 # 2. Install with a watchdog so a hung installer shows its state.
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
 $p = Start-Process -FilePath $installer -ArgumentList '/S' -PassThru
-$lastCount = -1
-for ($i = 0; $i -lt 80; $i++) {
+$next = 0
+while ($sw.Elapsed.TotalSeconds -lt 840) {
   Start-Sleep -Seconds 10
   if ($p.HasExited) { break }
-  $windows = (Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle } | ForEach-Object { "$($_.ProcessName): $($_.MainWindowTitle)" }) -join ' | '
-  $names = (Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'installer|7z|Webview2|node|dsh' } | ForEach-Object { $_.Name }) -join ','
-  if ($i % 3 -eq 0) {
-    $lastCount = (Get-ChildItem $installDir -Recurse -File -ErrorAction SilentlyContinue | Measure-Object).Count
-    Log "install t=$([int]$sw.Elapsed.TotalSeconds)s files=$lastCount procs=[$names] windows=[$windows]"
+  if ($sw.Elapsed.TotalSeconds -ge $next) {
+    $next = $sw.Elapsed.TotalSeconds + 30
+    $top = (Get-ChildItem $installDir -ErrorAction SilentlyContinue | Select-Object -Expand Name) -join ','
+    $windows = (Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowTitle } | ForEach-Object { "$($_.ProcessName): $($_.MainWindowTitle)" }) -join ' | '
+    $names = (Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'installer|7z|Webview2|node|dsh' } | ForEach-Object { $_.Name }) -join ','
+    Log "install t=$([int]$sw.Elapsed.TotalSeconds)s top=[$top] procs=[$names] windows=[$windows]"
   }
 }
 $exitCode = if ($p.HasExited) { $p.ExitCode } else { 'running' }
