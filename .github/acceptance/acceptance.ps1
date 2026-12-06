@@ -14,7 +14,8 @@ function Log($msg) {
 $version = $Tag.TrimStart('v')
 $asset = "dsh-desktop-$version-amd64-installer.exe"
 $url = "https://github.com/happ0r/dsh-desktop-releases/releases/download/$Tag/$asset"
-$installer = Join-Path $out $asset
+$installer = Join-Path (Join-Path $env:RUNNER_TEMP 'download') $asset
+New-Item -ItemType Directory -Force (Split-Path $installer) | Out-Null
 $installDir = Join-Path $env:LOCALAPPDATA 'Programs\DSH Desktop'
 $appLog = Join-Path $out 'app.log'
 $startMenu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\DSH Desktop.lnk'
@@ -54,7 +55,13 @@ Log 'MOTW set'
 
 # 2. Install with a watchdog so a hung installer shows its state.
 $sw = [System.Diagnostics.Stopwatch]::StartNew()
-$p = Start-Process -FilePath $installer -ArgumentList '/S' -PassThru
+# CreateProcess, not ShellExecute: a MOTW-marked installer opened through the
+# shell can sit in the Attachment Manager security prompt forever on a headless box.
+$psi = New-Object System.Diagnostics.ProcessStartInfo
+$psi.FileName = $installer
+$psi.Arguments = '/S'
+$psi.UseShellExecute = $false
+$p = [System.Diagnostics.Process]::Start($psi)
 $next = 0
 while ($sw.Elapsed.TotalSeconds -lt 840) {
   Start-Sleep -Seconds 10
