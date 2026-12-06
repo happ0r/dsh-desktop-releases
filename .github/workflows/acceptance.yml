@@ -1,0 +1,29 @@
+name: acceptance
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag with the installer (for example v0.1.1-beta.1)
+        required: true
+        default: v0.1.1-beta.1
+      port:
+        description: Host port
+        required: false
+        default: "3081"
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acceptance
+        shell: pwsh
+        run: ./.github/acceptance/acceptance.ps1 -Tag '${{ inputs.tag }}' -Port ${{ inputs.port }}
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: acceptance-evidence
+          path: ${{ runner.temp }}/evidence
