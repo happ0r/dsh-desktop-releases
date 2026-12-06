@@ -1,8 +1,8 @@
 {
-  "version": "0.0.0",
+  "version": "0.1.0-beta.1",
   "channel": "beta",
   "minVersion": "",
-  "url": "",
-  "sha256": "",
-  "notes": "no beta release published yet"
+  "url": "https://github.com/happ0r/dsh-desktop-releases/releases/download/v0.1.0-beta.1/dsh-desktop-0.1.0-beta.1-amd64-installer.exe",
+  "sha256": "44b75a60cdc09ba45929ae5eb3269aa4f1e5c20399efade3ce13f8f9ca2690c4",
+  "notes": "First release pipeline run: bundled runtime, beta feed"
 }
